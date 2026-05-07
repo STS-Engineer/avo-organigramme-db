@@ -1,0 +1,2857 @@
+<!doctype html>
+<html lang="fr" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>AVOCarbon — Org Chart Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+      :root,
+      [data-theme="light"],
+      [data-theme="system"] {
+        --bg: #f0f4f8;
+        --bg2: #ffffff;
+        --bg3: #f8fafc;
+        --border: #dde3ea;
+        --text: #0f1923;
+        --text2: #64748b;
+        --text3: #334155;
+        --card-bg: #ffffff;
+        --conn: #cbd5e1;
+        --accent: #2563eb;
+        --accent2: #059669;
+        --accent3: #d97706;
+        --stat-1: #1d4ed8;
+        --stat-2: #059669;
+        --stat-3: #b45309;
+        --stat-4: #6d28d9;
+        --danger: #dc2626;
+        --button-on-accent: #ffffff;
+        --mark-text: #111827;
+        --overlay-bg: rgba(15, 23, 42, 0.55);
+        --d0-border: #7c3aed;
+        --d0-head: #6d28d9;
+        --d0-shadow: 0 2px 14px rgba(109, 40, 217, 0.15);
+        --d1-border: #3b82f6;
+        --d1-head: #2563eb;
+        --d1-shadow: 0 2px 10px rgba(59, 130, 246, 0.15);
+        --d2-border: #06b6d4;
+        --d2-head: #0891b2;
+        --d2-shadow: 0 2px 8px rgba(6, 182, 212, 0.12);
+        --d3-border: #10b981;
+        --d3-head: #059669;
+        --d3-shadow: 0 2px 8px rgba(16, 185, 129, 0.12);
+        --d4-border: #94a3b8;
+        --d4-head: #64748b;
+        --d4-shadow: 0 1px 6px rgba(15, 23, 42, 0.08);
+      }
+      [data-theme="dark"] {
+        --bg: #0d1117;
+        --bg2: #161b22;
+        --bg3: #1c2433;
+        --border: #2a3441;
+        --text: #e6edf3;
+        --text2: #8b949e;
+        --text3: #c9d1d9;
+        --card-bg: #1c2433;
+        --conn: #2a3441;
+        --accent: #60a5fa;
+        --accent2: #10b981;
+        --accent3: #f59e0b;
+        --stat-1: #60a5fa;
+        --stat-2: #34d399;
+        --stat-3: #fbbf24;
+        --stat-4: #a78bfa;
+        --danger: #f87171;
+        --button-on-accent: #ffffff;
+        --mark-text: #111827;
+        --overlay-bg: rgba(0, 0, 0, 0.62);
+        --d0-border: #7c3aed;
+        --d0-head: #5b21b6;
+        --d0-shadow: 0 2px 16px rgba(109, 40, 217, 0.3);
+        --d1-border: #2563eb;
+        --d1-head: #1e40af;
+        --d1-shadow: 0 2px 12px rgba(37, 99, 235, 0.25);
+        --d2-border: #0891b2;
+        --d2-head: #0c4a6e;
+        --d2-shadow: 0 2px 10px rgba(8, 145, 178, 0.2);
+        --d3-border: #059669;
+        --d3-head: #064e3b;
+        --d3-shadow: 0 2px 10px rgba(5, 150, 105, 0.2);
+        --d4-border: #4b5563;
+        --d4-head: #1f2937;
+        --d4-shadow: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        [data-theme="system"] {
+          --bg: #0d1117;
+          --bg2: #161b22;
+          --bg3: #1c2433;
+          --border: #2a3441;
+          --text: #e6edf3;
+          --text2: #8b949e;
+          --text3: #c9d1d9;
+          --card-bg: #1c2433;
+          --conn: #2a3441;
+          --accent: #60a5fa;
+          --accent2: #10b981;
+          --accent3: #f59e0b;
+          --stat-1: #60a5fa;
+          --stat-2: #34d399;
+          --stat-3: #fbbf24;
+          --stat-4: #a78bfa;
+          --danger: #f87171;
+          --button-on-accent: #ffffff;
+          --mark-text: #111827;
+          --overlay-bg: rgba(0, 0, 0, 0.62);
+          --d0-border: #7c3aed;
+          --d0-head: #5b21b6;
+          --d0-shadow: 0 2px 16px rgba(109, 40, 217, 0.3);
+          --d1-border: #2563eb;
+          --d1-head: #1e40af;
+          --d1-shadow: 0 2px 12px rgba(37, 99, 235, 0.25);
+          --d2-border: #0891b2;
+          --d2-head: #0c4a6e;
+          --d2-shadow: 0 2px 10px rgba(8, 145, 178, 0.2);
+          --d3-border: #059669;
+          --d3-head: #064e3b;
+          --d3-shadow: 0 2px 10px rgba(5, 150, 105, 0.2);
+          --d4-border: #4b5563;
+          --d4-head: #1f2937;
+          --d4-shadow: none;
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        gap: 12px;
+        transition:
+          background 0.25s,
+          border-color 0.25s;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        color: var(--text);
+      }
+      .logo-mark {
+        width: 112px;
+        height: 30px;
+        display: block;
+        color: var(--text);
+      }
+      .logo-mark .logo-accent {
+        color: var(--accent);
+      }
+      .logo-img {
+        display: none;
+      }
+      .logo-sep {
+        width: 1px;
+        height: 28px;
+        background: var(--border);
+        margin: 0 2px;
+      }
+      .logo-app {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--text2);
+      }
+      .logo-app span {
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .topbar-search {
+        flex: 1;
+        max-width: 340px;
+        position: relative;
+      }
+      .topbar-search input {
+        width: 100%;
+        padding: 7px 36px 7px 34px;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          background 0.25s;
+      }
+      .topbar-search input:focus {
+        border-color: var(--accent);
+      }
+      .s-icon {
+        position: absolute;
+        left: 11px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 13px;
+        color: var(--text2);
+        pointer-events: none;
+      }
+      .search-count {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 10px;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .topbar-actions {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .theme-toggle {
+        min-width: 92px;
+        height: 28px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--bg3);
+        color: var(--text);
+        cursor: pointer;
+        position: relative;
+        transition: all 0.25s;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 9px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .theme-icon {
+        font-size: 12px;
+        line-height: 1;
+      }
+      .btn {
+        padding: 6px 12px;
+        border-radius: 7px;
+        border: none;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--text3);
+        border: 1px solid var(--border);
+      }
+      .btn-outline:hover {
+        background: var(--bg3);
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      .btn-green {
+        background: var(--accent2);
+        color: var(--button-on-accent);
+      }
+      .btn-green:hover {
+        opacity: 0.88;
+      }
+      .btn-red {
+        background: var(--danger);
+        color: var(--button-on-accent);
+      }
+      .btn-red:hover {
+        opacity: 0.88;
+      }
+      .btn-orange {
+        background: #ea580c;
+        color: var(--button-on-accent);
+      }
+      .btn-orange:hover {
+        opacity: 0.88;
+      }
+      .layout {
+        display: flex;
+        height: calc(100vh - 57px);
+      }
+      .sidebar {
+        width: 272px;
+        min-width: 272px;
+        background: var(--bg2);
+        border-right: 1px solid var(--border);
+        overflow-y: auto;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition:
+          background 0.25s,
+          border-color 0.25s;
+      }
+      .sidebar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .sidebar::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 2px;
+      }
+      .s-title {
+        font-family: "Syne", sans-serif;
+        font-size: 9.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--text2);
+        margin-bottom: 8px;
+      }
+      .f-label {
+        font-size: 11px;
+        color: var(--text2);
+        margin-bottom: 4px;
+      }
+      .f-group {
+        margin-bottom: 10px;
+      }
+      select,
+      input[type="text"] {
+        width: 100%;
+        padding: 6px 8px;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 11px;
+        outline: none;
+        transition:
+          background 0.25s,
+          border-color 0.2s;
+      }
+      select:focus,
+      input[type="text"]:focus {
+        border-color: var(--accent);
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      .range-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+      }
+      .range-val {
+        font-size: 11px;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .btn-reset {
+        width: 100%;
+        padding: 6px;
+        background: transparent;
+        border: 1px dashed var(--border);
+        color: var(--text2);
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 11px;
+        transition: all 0.2s;
+        margin-top: 2px;
+      }
+      .btn-reset:hover {
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .row2 {
+        display: flex;
+        gap: 6px;
+      }
+      .row2 .btn {
+        flex: 1;
+        justify-content: center;
+        font-size: 10.5px;
+        padding: 6px 4px;
+      }
+      .export-col {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .export-col .btn {
+        justify-content: center;
+        width: 100%;
+        font-size: 11px;
+      }
+      .legend {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .l-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 10.5px;
+        color: var(--text3);
+      }
+      .l-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+      /* active filter badge */
+      .filter-active {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--accent);
+        color: var(--button-on-accent);
+        border-radius: 20px;
+        padding: 2px 8px;
+        font-size: 9px;
+        font-weight: 700;
+        margin-left: 4px;
+      }
+      .filter-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+      .ftag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--bg3);
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        border-radius: 20px;
+        padding: 2px 8px;
+        font-size: 9px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .ftag:hover {
+        background: var(--accent);
+        color: var(--button-on-accent);
+      }
+      .stats-bar {
+        display: flex;
+        gap: 8px;
+        padding: 10px 16px;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+      .stat {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 9px 12px;
+        flex: 1;
+      }
+      .stat-val {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        line-height: 1;
+      }
+      .stat-lbl {
+        font-size: 9px;
+        color: var(--text2);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-top: 2px;
+      }
+      .stat.c1 .stat-val {
+        color: var(--stat-1);
+      }
+      .stat.c2 .stat-val {
+        color: var(--stat-2);
+      }
+      .stat.c3 .stat-val {
+        color: var(--stat-3);
+      }
+      .stat.c4 .stat-val {
+        color: var(--stat-4);
+      }
+      .zoom-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+      .zoom-label {
+        font-size: 11px;
+        color: var(--text2);
+      }
+      .zoom-pct {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--accent);
+        min-width: 40px;
+        text-align: center;
+      }
+      .zoom-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--bg3);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+      }
+      .zoom-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .zoom-sep {
+        width: 1px;
+        height: 18px;
+        background: var(--border);
+      }
+      .zoom-hint {
+        font-size: 11px;
+        color: var(--text2);
+      }
+      .print-ml {
+        margin-left: auto;
+      }
+      .org-area {
+        flex: 1;
+        overflow: hidden;
+        position: relative;
+        background: var(--bg);
+        background-image: radial-gradient(var(--border) 1px, transparent 1px);
+        background-size: 24px 24px;
+        cursor: grab;
+      }
+      .org-area:active {
+        cursor: grabbing;
+      }
+      .org-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform-origin: 0 0;
+        padding: 40px;
+        will-change: transform;
+      }
+      .node-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .v-line {
+        width: 2px;
+        height: 18px;
+        background: var(--conn);
+        flex-shrink: 0;
+      }
+      .children-wrap {
+        overflow: hidden;
+        max-height: 99999px;
+        opacity: 1;
+        transition:
+          max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+          opacity 0.3s ease;
+      }
+      .children-wrap.collapsed {
+        max-height: 0 !important;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .children-row {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        position: relative;
+      }
+      .h-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--conn);
+      }
+      .child-slot {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 8px;
+      }
+      .child-top-line {
+        width: 2px;
+        height: 18px;
+        background: var(--conn);
+      }
+      .node-card {
+        border-radius: 10px;
+        min-width: 150px;
+        max-width: 185px;
+        cursor: pointer;
+        transition:
+          transform 0.18s,
+          box-shadow 0.18s,
+          outline 0.1s;
+        position: relative;
+        user-select: none;
+        background: var(--card-bg);
+      }
+      .node-card:hover {
+        transform: translateY(-3px);
+      }
+      .node-edit {
+        position: absolute;
+        right: 7px;
+        bottom: 7px;
+        border: 1px solid var(--border);
+        background: var(--bg2);
+        color: var(--text2);
+        border-radius: 6px;
+        font-size: 9px;
+        font-weight: 700;
+        padding: 2px 6px;
+        cursor: pointer;
+        opacity: 0;
+        transition:
+          opacity 0.18s,
+          color 0.18s,
+          border-color 0.18s;
+      }
+      .node-card:hover .node-edit,
+      .node-edit:focus-visible {
+        opacity: 1;
+      }
+      .node-edit:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .node-head {
+        padding: 9px 13px 7px;
+        border-radius: 10px 10px 0 0;
+        position: relative;
+      }
+      .node-name {
+        font-family: "Syne", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.35;
+        padding-right: 14px;
+        color: #fff;
+      }
+      .toggle-icon {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 9px;
+        opacity: 0.6;
+        transition: transform 0.25s;
+      }
+      .node-card.expanded .toggle-icon {
+        transform: translateY(-50%) rotate(180deg);
+      }
+      .node-body {
+        padding: 6px 13px 9px;
+        border-top: 1px solid rgba(128, 128, 128, 0.12);
+      }
+      .node-job {
+        font-size: 10px;
+        line-height: 1.3;
+        color: var(--text3);
+      }
+      .node-site {
+        font-size: 9px;
+        margin-top: 2px;
+        color: var(--text2);
+      }
+      .branch-badge {
+        position: absolute;
+        bottom: -11px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--bg2);
+        border: 1.5px solid var(--border);
+        border-radius: 20px;
+        padding: 1px 8px;
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--text2);
+        white-space: nowrap;
+        z-index: 5;
+        transition:
+          border-color 0.2s,
+          color 0.2s,
+          background 0.25s;
+      }
+      .node-card.expanded .branch-badge {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .node-card.hl-match {
+        outline: 2px solid var(--accent3);
+        outline-offset: 2px;
+      }
+      .node-card.hl-match.focused {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        transform: translateY(-3px) scale(1.02);
+      }
+      .d0 {
+        border: 1px solid var(--d0-border);
+        box-shadow: var(--d0-shadow);
+      }
+      .d0 .node-head {
+        background: var(--d0-head);
+      }
+      .d1 {
+        border: 1px solid var(--d1-border);
+        box-shadow: var(--d1-shadow);
+      }
+      .d1 .node-head {
+        background: var(--d1-head);
+      }
+      .d2 {
+        border: 1px solid var(--d2-border);
+        box-shadow: var(--d2-shadow);
+      }
+      .d2 .node-head {
+        background: var(--d2-head);
+      }
+      .d3 {
+        border: 1px solid var(--d3-border);
+        box-shadow: var(--d3-shadow);
+      }
+      .d3 .node-head {
+        background: var(--d3-head);
+      }
+      .d4 {
+        border: 1px solid var(--d4-border);
+        box-shadow: var(--d4-shadow);
+      }
+      .d4 .node-head {
+        background: var(--d4-head);
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: var(--overlay-bg);
+        z-index: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        width: 400px;
+        max-width: 94vw;
+        max-height: 88vh;
+        overflow-y: auto;
+      }
+      .modal-hdr {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 14px;
+      }
+      .modal-name {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.3;
+        flex: 1;
+      }
+      .modal-x {
+        background: none;
+        border: none;
+        color: var(--text2);
+        cursor: pointer;
+        font-size: 18px;
+        line-height: 1;
+        padding: 0;
+        margin-left: 8px;
+      }
+      .m-row {
+        margin-bottom: 10px;
+      }
+      .m-lbl {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text2);
+        margin-bottom: 3px;
+      }
+      .m-val {
+        font-size: 12.5px;
+        color: var(--text);
+      }
+      .depth-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+      .chain-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-top: 4px;
+      }
+      .chain-item {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        font-size: 11.5px;
+      }
+      .modal-divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 12px 0;
+      }
+      .branch-stats {
+        display: flex;
+        gap: 10px;
+        margin-top: 6px;
+        flex-wrap: wrap;
+      }
+      .bs-card {
+        flex: 1;
+        min-width: 80px;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 10px;
+        text-align: center;
+      }
+      .bs-val {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .bs-lbl {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--text2);
+        margin-top: 2px;
+      }
+      .portal {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        width: min(1080px, 94vw);
+        height: min(720px, 90vh);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28);
+      }
+      .portal-hdr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--border);
+      }
+      .portal-title {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+      }
+      .portal-sub {
+        color: var(--text2);
+        font-size: 11px;
+        margin-top: 2px;
+      }
+      .portal-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .portal-body {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        min-height: 0;
+        flex: 1;
+      }
+      .portal-list {
+        border-right: 1px solid var(--border);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+      .portal-search {
+        position: relative;
+      }
+      .portal-list-scroll {
+        overflow-y: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-right: 2px;
+      }
+      .emp-row {
+        border: 1px solid var(--border);
+        background: var(--bg3);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 9px 10px;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          border-color 0.18s,
+          background 0.18s,
+          transform 0.18s;
+      }
+      .emp-row:hover,
+      .emp-row.active {
+        border-color: var(--accent);
+        background: var(--bg2);
+      }
+      .emp-row.active {
+        transform: translateX(2px);
+      }
+      .emp-name {
+        font-weight: 700;
+        font-size: 12px;
+        line-height: 1.25;
+      }
+      .emp-meta {
+        color: var(--text2);
+        font-size: 10px;
+        margin-top: 3px;
+        line-height: 1.35;
+      }
+      .portal-form {
+        padding: 16px 18px;
+        overflow-y: auto;
+      }
+      .portal-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .portal-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .portal-field.full {
+        grid-column: 1 / -1;
+      }
+      .portal-field label {
+        color: var(--text2);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+      .portal-field input,
+      .portal-field select {
+        font-size: 12px;
+        min-height: 34px;
+      }
+      .portal-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+      .portal-state {
+        border: 1px dashed var(--border);
+        border-radius: 8px;
+        color: var(--text2);
+        padding: 18px;
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .portal-msg {
+        display: none;
+        border-radius: 8px;
+        padding: 9px 10px;
+        margin-bottom: 12px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .portal-msg.show {
+        display: block;
+      }
+      .portal-msg.ok {
+        background: var(--bg3);
+        border: 1px solid var(--accent2);
+        color: var(--text);
+      }
+      .portal-msg.err {
+        background: var(--bg3);
+        border: 1px solid var(--danger);
+        color: var(--text);
+      }
+      .btn:disabled,
+      .zoom-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      /* EXPORT MODAL */
+      .exp-modal {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+        width: 460px;
+        max-width: 94vw;
+      }
+      .exp-title {
+        font-family: "Syne", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .exp-sub {
+        font-size: 11px;
+        color: var(--text2);
+        margin-bottom: 18px;
+      }
+      .exp-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .exp-card {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-align: center;
+      }
+      .exp-card:hover {
+        border-color: var(--accent);
+        background: var(--bg);
+      }
+      .exp-card.selected {
+        border-color: var(--accent);
+        background: var(--bg2);
+      }
+      .exp-icon {
+        font-size: 24px;
+        margin-bottom: 6px;
+      }
+      .exp-name {
+        font-family: "Syne", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .exp-desc {
+        font-size: 10px;
+        color: var(--text2);
+        margin-top: 2px;
+      }
+      .exp-opt {
+        margin-bottom: 12px;
+      }
+      .exp-opt label {
+        font-size: 11px;
+        color: var(--text2);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+      .exp-opt select {
+        margin-top: 6px;
+      }
+      .progress-bar {
+        height: 4px;
+        background: var(--bg3);
+        border-radius: 2px;
+        overflow: hidden;
+        margin-top: 12px;
+        display: none;
+      }
+      .progress-fill {
+        height: 100%;
+        background: var(--accent);
+        border-radius: 2px;
+        transition: width 0.3s;
+      }
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--accent2);
+        color: var(--button-on-accent);
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 12px;
+        z-index: 999;
+        transform: translateY(50px);
+        opacity: 0;
+        transition: all 0.3s;
+        pointer-events: none;
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 200px;
+        color: var(--text2);
+        gap: 10px;
+        font-size: 13px;
+        flex-direction: column;
+      }
+      .spinner {
+        width: 22px;
+        height: 22px;
+        border: 2.5px solid var(--border);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (max-width: 1100px) {
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .topbar-search {
+          order: 3;
+          max-width: none;
+          flex-basis: 100%;
+        }
+        .layout {
+          height: calc(100vh - 96px);
+        }
+        .sidebar {
+          width: 240px;
+          min-width: 240px;
+        }
+        .portal-body {
+          grid-template-columns: 280px 1fr;
+        }
+      }
+      @media (max-width: 860px) {
+        .layout {
+          flex-direction: column;
+          height: auto;
+          min-height: calc(100vh - 96px);
+        }
+        .sidebar {
+          width: 100%;
+          min-width: 0;
+          max-height: 280px;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+        .main {
+          min-height: 620px;
+        }
+        .portal {
+          height: 92vh;
+        }
+        .portal-body {
+          grid-template-columns: 1fr;
+        }
+        .portal-list {
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+          max-height: 260px;
+        }
+        .portal-form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media print {
+        .topbar,
+        .sidebar,
+        .stats-bar,
+        .zoom-bar,
+        .overlay,
+        .toast {
+          display: none !important;
+        }
+        .layout {
+          height: auto;
+        }
+        .main {
+          overflow: visible;
+        }
+        .org-area {
+          overflow: visible;
+          background: white !important;
+          background-image: none !important;
+          height: auto;
+        }
+        .org-canvas {
+          position: static;
+          transform: none !important;
+          padding: 20px;
+        }
+        .children-wrap.collapsed {
+          max-height: 99999px !important;
+          opacity: 1 !important;
+        }
+        [data-theme] .node-card {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">
+        <svg class="logo-mark" viewBox="0 0 224 60" aria-label="AVO Carbon" role="img">
+          <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 44 30 14l18 30" />
+            <path d="M20 32h20" />
+            <path d="M58 16 74 44 90 16" />
+            <circle cx="116" cy="30" r="16" />
+          </g>
+          <text x="145" y="27" fill="currentColor" font-family="Syne, Arial, sans-serif" font-size="18" font-weight="800">AVO</text>
+          <text x="145" y="45" fill="currentColor" font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="700" class="logo-accent">CARBON</text>
+        </svg>
+        <img
+          src="data:image/png;base64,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"
+          alt="AVOCarbon"
+          class="logo-img"
+        />
+        <div class="logo-sep"></div>
+        <div class="logo-app">OrgChart <span>Dashboard</span></div>
+      </div>
+      <div class="topbar-search">
+        <span class="s-icon">🔍</span>
+        <input
+          type="text"
+          id="search"
+          placeholder="Rechercher nom, poste, département…"
+          oninput="handleSearch()"
+        />
+        <span class="search-count" id="search-count"></span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-orange" onclick="openExportModal()">
+          📤 Exporter
+        </button>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Changer de thème">
+          <span class="theme-icon" id="theme-icon">◐</span>
+          <span id="theme-label">Système</span>
+        </button>
+        <button class="btn btn-green" onclick="openEmployeePortal()">
+          Gestion employés
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div>
+          <div class="s-title">🔍 Filtres</div>
+          <div id="filter-tags" class="filter-tags"></div>
+
+          <div class="f-group">
+            <div class="f-label">Pays</div>
+            <select id="f-country" onchange="applyFilters()">
+              <option value="">🌍 Tous les pays</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <div class="f-label">Site</div>
+            <select id="f-site" onchange="applyFilters()">
+              <option value="">📍 Tous les sites</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <div class="f-label">Département</div>
+            <select id="f-dept" onchange="applyFilters()">
+              <option value="">🏢 Tous les depts</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <div class="range-row">
+              <div class="f-label">⬇ Profondeur max</div>
+              <span class="range-val" id="depth-lbl">5</span>
+            </div>
+            <input
+              type="range"
+              id="f-depth"
+              min="0"
+              max="5"
+              value="5"
+              oninput="
+                document.getElementById('depth-lbl').textContent = this.value;
+                applyFilters();
+              "
+            />
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 9px;
+                color: var(--text2);
+                margin-top: 2px;
+              "
+            >
+              <span>CEO</span><span>VP</span><span>Dir.</span><span>Mgr</span
+              ><span>Staff</span><span>Tous</span>
+            </div>
+          </div>
+          <button class="btn-reset" onclick="resetFilters()">
+            ✕ Réinitialiser tous les filtres
+          </button>
+        </div>
+
+        <div>
+          <div class="s-title">⚡ Vue rapide</div>
+          <div class="row2" style="margin-bottom: 6px">
+            <button class="btn btn-outline" onclick="expandAll()">
+              ▼ Tout ouvrir
+            </button>
+            <button class="btn btn-outline" onclick="collapseAll()">
+              ▲ Tout replier
+            </button>
+          </div>
+          <div class="row2">
+            <button class="btn btn-outline" onclick="prevMatch()">
+              ◀ Préc.
+            </button>
+            <button class="btn btn-outline" onclick="nextMatch()">
+              Suiv. ▶
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="s-title">Gestion</div>
+          <div class="export-col">
+            <button class="btn btn-green" onclick="openEmployeePortal()">
+              + Ajouter un employé
+            </button>
+            <button class="btn btn-outline" onclick="openEmployeePortal(null, 'edit')">
+              Gestion des employés
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="s-title">📤 Export rapide</div>
+          <div class="export-col">
+            <button
+              class="btn btn-orange"
+              onclick="openExportModal()"
+              style="justify-content: center"
+            >
+              🎯 Choisir le format…
+            </button>
+            <button class="btn btn-outline" onclick="printMode()">
+              🖨 Impression
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="s-title">🎨 Légende</div>
+          <div class="legend">
+            <div class="l-item">
+              <div class="l-dot" style="background: #6d28d9"></div>
+              Niveau 0 — CEO
+            </div>
+            <div class="l-item">
+              <div class="l-dot" style="background: #2563eb"></div>
+              Niveau 1 — VP
+            </div>
+            <div class="l-item">
+              <div class="l-dot" style="background: #0891b2"></div>
+              Niveau 2 — Directeur
+            </div>
+            <div class="l-item">
+              <div class="l-dot" style="background: #059669"></div>
+              Niveau 3 — Manager
+            </div>
+            <div class="l-item">
+              <div class="l-dot" style="background: #64748b"></div>
+              Niveau 4+ — Staff
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main
+        class="main"
+        style="display: flex; flex-direction: column; overflow: hidden; flex: 1"
+      >
+        <div class="stats-bar">
+          <div class="stat c1">
+            <div class="stat-val" id="s1">—</div>
+            <div class="stat-lbl">Employés</div>
+          </div>
+          <div class="stat c2">
+            <div class="stat-val" id="s2">—</div>
+            <div class="stat-lbl">Sites</div>
+          </div>
+          <div class="stat c3">
+            <div class="stat-val" id="s3">—</div>
+            <div class="stat-lbl">Pays</div>
+          </div>
+          <div class="stat c4">
+            <div class="stat-val" id="s4">—</div>
+            <div class="stat-lbl">Départements</div>
+          </div>
+        </div>
+
+        <div class="zoom-bar">
+          <span class="zoom-label">Zoom</span>
+          <button class="zoom-btn" onclick="zoomBy(-0.15)">−</button>
+          <span class="zoom-pct" id="zoom-pct">100%</span>
+          <button class="zoom-btn" onclick="zoomBy(0.15)">+</button>
+          <button class="zoom-btn" onclick="resetZoom()">⌂</button>
+          <div class="zoom-sep"></div>
+          <button
+            class="zoom-btn"
+            onclick="fitView()"
+            style="width: auto; padding: 0 8px; font-size: 10px"
+          >
+            Ajuster
+          </button>
+          <button
+            class="zoom-btn"
+            onclick="zoomBy(0.5)"
+            style="width: auto; padding: 0 8px; font-size: 10px"
+          >
+            50%+
+          </button>
+          <button
+            class="zoom-btn"
+            onclick="
+              scale = 1;
+              panX = 40;
+              panY = 40;
+              applyTransform();
+            "
+            style="width: auto; padding: 0 8px; font-size: 10px"
+          >
+            100%
+          </button>
+          <div class="zoom-sep"></div>
+          <span class="zoom-hint">🖱 Glisser • Ctrl+Molette</span>
+          <button
+            class="btn btn-orange print-ml"
+            onclick="openExportModal()"
+            style="padding: 5px 12px; font-size: 10px"
+          >
+            📤 Exporter
+          </button>
+        </div>
+
+        <div class="org-area" id="org-area">
+          <div id="org-canvas" class="org-canvas">
+            <div class="loading">
+              <div class="spinner"></div>
+              <span>Connexion à la base de données…</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- EMPLOYEE MODAL -->
+    <div class="overlay" id="overlay" onclick="closeModal(event)">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-hdr">
+          <div class="modal-name" id="m-name">—</div>
+          <button class="modal-x" onclick="closeModal()">✕</button>
+        </div>
+        <div class="m-row">
+          <div class="m-lbl">Poste</div>
+          <div class="m-val" id="m-job">—</div>
+        </div>
+        <div class="m-row">
+          <div class="m-lbl">Département</div>
+          <div class="m-val" id="m-dept">—</div>
+        </div>
+        <div class="m-row">
+          <div class="m-lbl">Site</div>
+          <div class="m-val" id="m-site">—</div>
+        </div>
+        <div class="m-row">
+          <div class="m-lbl">Pays</div>
+          <div class="m-val" id="m-country">—</div>
+        </div>
+        <div class="m-row">
+          <div class="m-lbl">Email</div>
+          <div class="m-val" id="m-email">—</div>
+        </div>
+        <div class="m-row">
+          <div class="m-lbl">Niveau</div>
+          <div id="m-depth-badge"></div>
+        </div>
+        <hr class="modal-divider" />
+        <div class="m-row">
+          <div class="m-lbl">Statistiques de la branche</div>
+          <div class="branch-stats" id="m-branch-stats"></div>
+        </div>
+        <hr class="modal-divider" />
+        <div class="m-row">
+          <div class="m-lbl">Chaîne de commandement</div>
+          <div class="chain-list" id="m-chain"></div>
+        </div>
+        <div class="portal-form-actions">
+          <button class="btn btn-outline" onclick="closeModal()">Fermer</button>
+          <button class="btn btn-green" onclick="openEmployeePortalFromModal()">
+            Modifier cet employé
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPLOYEE MANAGEMENT PORTAL -->
+    <div class="overlay" id="portal-overlay" onclick="closeEmployeePortal(event)">
+      <div class="portal" onclick="event.stopPropagation()">
+        <div class="portal-hdr">
+          <div>
+            <div class="portal-title">Employee Management Portal</div>
+            <div class="portal-sub">
+              Add, update and place employees inside the organigram.
+            </div>
+          </div>
+          <div class="portal-actions">
+            <button class="btn btn-green" onclick="startAddEmployee()">
+              + Add Employee
+            </button>
+            <button class="modal-x" onclick="closeEmployeePortal()">✕</button>
+          </div>
+        </div>
+        <div class="portal-body">
+          <section class="portal-list">
+            <div class="portal-search">
+              <input
+                type="text"
+                id="portal-search"
+                placeholder="Search employees..."
+                oninput="handlePortalSearch()"
+              />
+            </div>
+            <div id="portal-list-state" class="portal-state">Loading employees...</div>
+            <div id="portal-employee-list" class="portal-list-scroll"></div>
+          </section>
+          <section class="portal-form">
+            <div id="portal-message" class="portal-msg"></div>
+            <form id="employee-form" onsubmit="submitEmployeeForm(event)">
+              <input type="hidden" id="emp-id" />
+              <div class="portal-form-grid">
+                <div class="portal-field full">
+                  <label for="emp-display-name">Display name *</label>
+                  <input type="text" id="emp-display-name" required />
+                </div>
+                <div class="portal-field">
+                  <label for="emp-first-name">First name</label>
+                  <input type="text" id="emp-first-name" />
+                </div>
+                <div class="portal-field">
+                  <label for="emp-last-name">Last name</label>
+                  <input type="text" id="emp-last-name" />
+                </div>
+                <div class="portal-field full">
+                  <label for="emp-email">Email *</label>
+                  <input type="email" id="emp-email" required />
+                </div>
+                <div class="portal-field full">
+                  <label for="emp-job-title">Job title</label>
+                  <input type="text" id="emp-job-title" />
+                </div>
+                <div class="portal-field">
+                  <label for="emp-department">Department</label>
+                  <input type="text" id="emp-department" list="dept-options" />
+                  <datalist id="dept-options"></datalist>
+                </div>
+                <div class="portal-field">
+                  <label for="emp-site">Site</label>
+                  <input type="text" id="emp-site" list="site-options" />
+                  <datalist id="site-options"></datalist>
+                </div>
+                <div class="portal-field">
+                  <label for="emp-country">Country</label>
+                  <input type="text" id="emp-country" list="country-options" />
+                  <datalist id="country-options"></datalist>
+                </div>
+                <div class="portal-field">
+                  <label for="emp-depth">Hierarchy level</label>
+                  <input type="number" id="emp-depth" min="0" max="20" />
+                </div>
+                <div class="portal-field full">
+                  <label for="emp-manager">Manager / supervisor</label>
+                  <select id="emp-manager"></select>
+                </div>
+              </div>
+              <div class="portal-form-actions">
+                <button type="button" class="btn btn-outline" onclick="resetEmployeeForm()">
+                  Clear
+                </button>
+                <button type="submit" class="btn btn-green" id="portal-save-btn">
+                  Save employee
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPORT MODAL -->
+    <div class="overlay" id="exp-overlay" onclick="closeExportModal(event)">
+      <div class="exp-modal" onclick="event.stopPropagation()">
+        <div class="exp-title">📤 Exporter l'organigramme</div>
+        <div class="exp-sub">
+          Choisissez le format et la qualité de l'export
+        </div>
+
+        <div class="exp-grid">
+          <label class="exp-card selected" onclick="selectFmt(this, 'png')">
+            <input
+              type="radio"
+              name="expfmt"
+              value="png"
+              checked
+              style="display: none"
+            />
+            <div class="exp-icon">🖼</div>
+            <div class="exp-name">Image PNG</div>
+            <div class="exp-desc">
+              Haute résolution<br />Idéal pour partager
+            </div>
+          </label>
+          <label class="exp-card" onclick="selectFmt(this, 'pdf')">
+            <input
+              type="radio"
+              name="expfmt"
+              value="pdf"
+              style="display: none"
+            />
+            <div class="exp-icon">📄</div>
+            <div class="exp-name">PDF multi-pages</div>
+            <div class="exp-desc">
+              Plusieurs pages si grand<br />Impression professionnelle
+            </div>
+          </label>
+          <label class="exp-card" onclick="selectFmt(this, 'json')">
+            <input
+              type="radio"
+              name="expfmt"
+              value="json"
+              style="display: none"
+            />
+            <div class="exp-icon">⬇</div>
+            <div class="exp-name">JSON</div>
+            <div class="exp-desc">Données brutes<br />Intégration / backup</div>
+          </label>
+          <label class="exp-card" onclick="selectFmt(this, 'print')">
+            <input
+              type="radio"
+              name="expfmt"
+              value="print"
+              style="display: none"
+            />
+            <div class="exp-icon">🖨</div>
+            <div class="exp-name">Impression</div>
+            <div class="exp-desc">Dialogue d'impression<br />du navigateur</div>
+          </label>
+        </div>
+
+        <div class="exp-opt">
+          <div class="f-label">Qualité / Résolution</div>
+          <select id="exp-quality">
+            <option value="normal">Normale — 2x (rapide)</option>
+            <option value="high" selected>Haute — 3x (recommandé)</option>
+            <option value="ultra">Ultra — 4x (lent, très précis)</option>
+          </select>
+        </div>
+
+        <div class="exp-opt" id="exp-pagesz-row">
+          <div class="f-label">Format de page PDF (largeur en mm)</div>
+          <select id="exp-pagesize">
+            <option value="297">A4 Portrait (297mm)</option>
+            <option value="420" selected>A3 Paysage (420mm)</option>
+            <option value="594">A2 (594mm)</option>
+            <option value="841">A1 (841mm)</option>
+          </select>
+        </div>
+
+        <div class="exp-opt">
+          <label>
+            <input type="checkbox" id="exp-expand" checked />
+            Déplier tout l'arbre avant l'export
+          </label>
+        </div>
+
+        <div class="progress-bar" id="exp-progress">
+          <div class="progress-fill" id="exp-fill" style="width: 0%"></div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 16px">
+          <button
+            class="btn btn-outline"
+            onclick="closeExportModal()"
+            style="flex: 1; justify-content: center"
+          >
+            Annuler
+          </button>
+          <button
+            class="btn btn-orange"
+            onclick="doExport()"
+            style="flex: 2; justify-content: center; font-size: 12px"
+          >
+            ⬇ Lancer l'export
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      function selectFmt(el, val) {
+        document
+          .querySelectorAll(".exp-card")
+          .forEach((c) => c.classList.remove("selected"));
+        el.classList.add("selected");
+        document.getElementById("exp-pagesz-row").style.display =
+          val === "pdf" ? "block" : "none";
+        document
+          .getElementById("exp-quality")
+          .closest(".exp-opt").style.display =
+          val === "json" || val === "print" ? "none" : "block";
+      }
+
+      const API = "";
+      let currentTree = null;
+      const collapsedSet = new Set();
+      let scale = 1,
+        panX = 40,
+        panY = 40;
+      let isPanning = false,
+        startX = 0,
+        startY = 0,
+        startPanX = 0,
+        startPanY = 0;
+      let matchNodes = [],
+        matchIdx = 0;
+      let currentFilters = {};
+      let currentModalNode = null;
+      let portalEmployees = [];
+      let portalManagers = [];
+      let portalMode = "add";
+      let portalSearchTimer = null;
+
+      // THEME
+      const THEME_KEY = "avo-theme";
+      const THEME_MODES = ["system", "light", "dark"];
+      const THEME_META = {
+        system: { icon: "◐", label: "Système" },
+        light: { icon: "☀", label: "Clair" },
+        dark: { icon: "☾", label: "Sombre" },
+      };
+      function getThemeMode() {
+        const mode = document.documentElement.getAttribute("data-theme");
+        return THEME_MODES.includes(mode) ? mode : "system";
+      }
+      function applyTheme(mode) {
+        const safeMode = THEME_MODES.includes(mode) ? mode : "system";
+        document.documentElement.setAttribute("data-theme", safeMode);
+        localStorage.setItem(THEME_KEY, safeMode);
+        const meta = THEME_META[safeMode];
+        const icon = document.getElementById("theme-icon");
+        const label = document.getElementById("theme-label");
+        if (icon) icon.textContent = meta.icon;
+        if (label) label.textContent = meta.label;
+      }
+      function toggleTheme() {
+        const current = getThemeMode();
+        const next = THEME_MODES[(THEME_MODES.indexOf(current) + 1) % THEME_MODES.length];
+        applyTheme(next);
+      }
+      function isDarkTheme() {
+        const mode = getThemeMode();
+        return (
+          mode === "dark" ||
+          (mode === "system" &&
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        );
+      }
+      (function () {
+        applyTheme(localStorage.getItem(THEME_KEY) || "system");
+        if (window.matchMedia) {
+          window
+            .matchMedia("(prefers-color-scheme: dark)")
+            .addEventListener("change", function () {
+              if (getThemeMode() === "system") applyTheme("system");
+            });
+        }
+      })();
+
+      // ZOOM & PAN
+      function applyTransform() {
+        document.getElementById("org-canvas").style.transform =
+          `translate(${panX}px,${panY}px) scale(${scale})`;
+        document.getElementById("zoom-pct").textContent =
+          Math.round(scale * 100) + "%";
+      }
+      function zoomBy(delta, cx, cy) {
+        const area = document.getElementById("org-area"),
+          rect = area.getBoundingClientRect();
+        const ox = cx !== undefined ? cx - rect.left : rect.width / 2;
+        const oy = cy !== undefined ? cy - rect.top : rect.height / 2;
+        const ns = Math.min(5, Math.max(0.03, scale + delta));
+        panX = ox - (ox - panX) * (ns / scale);
+        panY = oy - (oy - panY) * (ns / scale);
+        scale = ns;
+        applyTransform();
+      }
+      function resetZoom() {
+        scale = 1;
+        panX = 40;
+        panY = 40;
+        applyTransform();
+      }
+      function fitView() {
+        const area = document.getElementById("org-area"),
+          canvas = document.getElementById("org-canvas");
+        canvas.style.transform = "translate(0,0) scale(1)";
+        const aW = area.clientWidth,
+          aH = area.clientHeight;
+        const cW = canvas.scrollWidth + 80,
+          cH = canvas.scrollHeight + 80;
+        scale = Math.max(0.03, Math.min(1, aW / cW, aH / cH));
+        panX = Math.max(20, (aW - canvas.scrollWidth * scale) / 2);
+        panY = 30;
+        applyTransform();
+      }
+      function setupPan() {
+        const area = document.getElementById("org-area");
+        area.addEventListener("mousedown", (e) => {
+          if (e.target.closest(".node-card")) return;
+          isPanning = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          startPanX = panX;
+          startPanY = panY;
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!isPanning) return;
+          panX = startPanX + (e.clientX - startX);
+          panY = startPanY + (e.clientY - startY);
+          applyTransform();
+        });
+        window.addEventListener("mouseup", () => (isPanning = false));
+        area.addEventListener(
+          "wheel",
+          (e) => {
+            if (e.ctrlKey || e.metaKey) {
+              e.preventDefault();
+              zoomBy(e.deltaY < 0 ? 0.12 : -0.12, e.clientX, e.clientY);
+            }
+          },
+          { passive: false },
+        );
+      }
+
+      // API
+      async function apiRequest(path, options) {
+        const res = await fetch(API + path, options || {});
+        let body = null;
+        try {
+          body = await res.json();
+        } catch (_) {
+          body = null;
+        }
+        if (!res.ok) {
+          throw new Error((body && body.detail) || "HTTP " + res.status);
+        }
+        return body;
+      }
+      async function apiFetch(path) {
+        return apiRequest(path);
+      }
+      function escapeHtml(value) {
+        return String(value || "").replace(/[&<>"']/g, function (ch) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;",
+          }[ch];
+        });
+      }
+      function normalizeNode(n) {
+        return {
+          id: n.id,
+          name: n.display_name || n.name || "",
+          job: n.job_title || n.job || "",
+          dept: n.department || n.dept || "",
+          site: n.site || "",
+          country: n.country || "",
+          email: n.email || "",
+          depth: n.depth != null ? n.depth : 0,
+          pid:
+            n.manager_id != null ? n.manager_id : n.pid != null ? n.pid : null,
+          children: (n.children || []).map(normalizeNode),
+        };
+      }
+
+      // RENDER
+      async function renderFromAPI(p) {
+        p = p || {};
+        currentFilters = p;
+        const canvas = document.getElementById("org-canvas");
+        canvas.innerHTML =
+          '<div class="loading"><div class="spinner"></div><span>Chargement depuis la base de données…</span></div>';
+        collapsedSet.clear();
+        matchNodes = [];
+        matchIdx = 0;
+        updateFilterTags();
+        try {
+          const qs = new URLSearchParams();
+          if (p.country) qs.set("country", p.country);
+          if (p.site) qs.set("site", p.site);
+          if (p.dept) qs.set("department", p.dept);
+          if (p.maxDepth != null) qs.set("max_depth", p.maxDepth);
+          const raw = await apiFetch("/api/org-tree?" + qs);
+          currentTree = normalizeNode(raw);
+        } catch (e) {
+          canvas.innerHTML = `<div class="loading">
+      <div style="font-size:32px">⚠️</div>
+      <div style="font-weight:600;color:var(--text);font-size:14px">Backend non accessible</div>
+      <div style="color:var(--text2);font-size:12px;max-width:360px;text-align:center;line-height:1.8">
+        Lancez le backend :<br>
+        <code style="background:var(--bg3);padding:4px 12px;border-radius:6px;font-size:11px;display:inline-block;margin-top:6px">uvicorn app.main:app --reload --port 8000</code>
+      </div></div>`;
+          return;
+        }
+        if (p.search) {
+          currentTree = filterTreeSearch(currentTree, p.search.toLowerCase());
+          if (!currentTree) {
+            canvas.innerHTML =
+              '<div style="text-align:center;padding:60px;color:var(--text2)">🌳 Aucun résultat</div>';
+            return;
+          }
+        }
+        canvas.innerHTML = "";
+        canvas.appendChild(makeCol(currentTree, p.search || ""));
+        matchNodes = Array.from(canvas.querySelectorAll(".hl-match"));
+        document.getElementById("search-count").textContent = matchNodes.length
+          ? matchNodes.length + " résultat" + (matchNodes.length > 1 ? "s" : "")
+          : "";
+        if (matchNodes.length) {
+          matchIdx = 0;
+          focusMatch(0);
+        }
+        setTimeout(resetZoom, 200);
+      }
+      function filterTreeSearch(node, s) {
+        const m =
+          node.name.toLowerCase().includes(s) ||
+          node.job.toLowerCase().includes(s);
+        const kids = (node.children || [])
+          .map((c) => filterTreeSearch(c, s))
+          .filter(Boolean);
+        if (m || kids.length)
+          return Object.assign({}, node, { children: kids });
+        return null;
+      }
+
+      // FILTER TAGS — show active filters visually
+      function updateFilterTags() {
+        const el = document.getElementById("filter-tags");
+        const tags = [];
+        if (currentFilters.country)
+          tags.push({ label: "🌍 " + currentFilters.country, key: "country" });
+        if (currentFilters.site)
+          tags.push({
+            label: "📍 " + currentFilters.site.replace("Site-", ""),
+            key: "site",
+          });
+        if (currentFilters.dept)
+          tags.push({ label: "🏢 " + currentFilters.dept, key: "dept" });
+        if (currentFilters.search)
+          tags.push({
+            label: '🔍 "' + currentFilters.search + '"',
+            key: "search",
+          });
+        if (currentFilters.maxDepth != null && currentFilters.maxDepth < 5)
+          tags.push({
+            label: "⬇ Niveau ≤" + currentFilters.maxDepth,
+            key: "maxDepth",
+          });
+        el.innerHTML = tags
+          .map(
+            (t) =>
+              `<span class="ftag" onclick="removeFilter('${t.key}')">${t.label} ✕</span>`,
+          )
+          .join("");
+      }
+      function removeFilter(key) {
+        if (key === "country") {
+          document.getElementById("f-country").value = "";
+          currentFilters.country = "";
+        }
+        if (key === "site") {
+          document.getElementById("f-site").value = "";
+          currentFilters.site = "";
+        }
+        if (key === "dept") {
+          document.getElementById("f-dept").value = "";
+          currentFilters.dept = "";
+        }
+        if (key === "search") {
+          document.getElementById("search").value = "";
+          currentFilters.search = "";
+        }
+        if (key === "maxDepth") {
+          document.getElementById("f-depth").value = "5";
+          document.getElementById("depth-lbl").textContent = "5";
+          currentFilters.maxDepth = 5;
+        }
+        renderFromAPI(currentFilters);
+      }
+
+      // NODE CARDS
+      function countDescendants(node) {
+        if (!node.children || !node.children.length)
+          return {
+            total: 0,
+            direct: 0,
+            countries: new Set(),
+            sites: new Set(),
+          };
+        const res = {
+          total: 0,
+          direct: node.children.length,
+          countries: new Set(),
+          sites: new Set(),
+        };
+        function walk(n) {
+          res.total++;
+          if (n.country) res.countries.add(n.country);
+          if (n.site) res.sites.add(n.site);
+          (n.children || []).forEach(walk);
+        }
+        node.children.forEach(walk);
+        return res;
+      }
+      function makeCol(node, search) {
+        const col = document.createElement("div");
+        col.className = "node-col";
+        col.dataset.nid = node.id;
+        const hasKids = !!(node.children && node.children.length);
+        const d = Math.max(0, node.depth);
+        const isMatch = !!(
+          search &&
+          (node.name.toLowerCase().includes(search.toLowerCase()) ||
+            node.job.toLowerCase().includes(search.toLowerCase()))
+        );
+        const card = document.createElement("div");
+        card.className =
+          "node-card d" +
+          Math.min(d, 4) +
+          (hasKids ? " has-kids" : "") +
+          (isMatch ? " hl-match" : "");
+        card.dataset.nid = node.id;
+        const stats = countDescendants(node);
+        card.innerHTML =
+          '<div class="node-head"><div class="node-name">' +
+          hl(node.name, search) +
+          "</div>" +
+          (hasKids ? '<span class="toggle-icon">▼</span>' : "") +
+          "</div>" +
+          '<div class="node-body"><div class="node-job">' +
+          escapeHtml(node.job || "") +
+          '</div><div class="node-site">' +
+          escapeHtml(node.site || "") +
+          "</div></div>" +
+          (hasKids
+            ? '<div class="branch-badge">' +
+              stats.direct +
+              " direct" +
+              (stats.direct > 1 ? "s" : "") +
+              " · " +
+              stats.total +
+              " total</div>"
+            : "");
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "node-edit";
+        editBtn.textContent = "Edit";
+        editBtn.title = "Edit employee";
+        editBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openEmployeePortal(node.id, "edit");
+        });
+        card.appendChild(editBtn);
+        col.appendChild(card);
+        if (!hasKids) {
+          card.addEventListener("click", function () {
+            openModal(node, stats);
+          });
+          return col;
+        }
+        const vLine = document.createElement("div");
+        vLine.className = "v-line";
+        col.appendChild(vLine);
+        const wrap = document.createElement("div");
+        wrap.className = "children-wrap";
+        wrap.dataset.parent = node.id;
+        const row = document.createElement("div");
+        row.className = "children-row";
+        if (node.children.length > 1) {
+          const hb = document.createElement("div");
+          hb.className = "h-bar";
+          row.appendChild(hb);
+        }
+        node.children.forEach(function (child) {
+          const slot = document.createElement("div");
+          slot.className = "child-slot";
+          const tl = document.createElement("div");
+          tl.className = "child-top-line";
+          slot.appendChild(tl);
+          slot.appendChild(makeCol(child, search));
+          row.appendChild(slot);
+        });
+        wrap.appendChild(row);
+        col.appendChild(wrap);
+        card.classList.add("expanded");
+        card.addEventListener("click", function () {
+          const c = collapsedSet.has(node.id);
+          if (c) {
+            collapsedSet.delete(node.id);
+            wrap.classList.remove("collapsed");
+            card.classList.add("expanded");
+          } else {
+            collapsedSet.add(node.id);
+            wrap.classList.add("collapsed");
+            card.classList.remove("expanded");
+          }
+        });
+        card.addEventListener("contextmenu", function (e) {
+          e.preventDefault();
+          openModal(node, stats);
+        });
+        return col;
+      }
+      function hl(text, search) {
+        const safeText = escapeHtml(text || "");
+        if (!search) return safeText;
+        return safeText.replace(
+          new RegExp(
+            "(" + escapeHtml(search).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")",
+            "gi",
+          ),
+          '<mark style="background:#fbbf24;color:var(--mark-text);border-radius:2px;padding:0 1px">$1</mark>',
+        );
+      }
+      function expandAll() {
+        collapsedSet.clear();
+        document
+          .querySelectorAll(".children-wrap")
+          .forEach((w) => w.classList.remove("collapsed"));
+        document
+          .querySelectorAll(".node-card.has-kids")
+          .forEach((c) => c.classList.add("expanded"));
+      }
+      function collapseAll() {
+        document.querySelectorAll(".children-wrap").forEach((w) => {
+          const pid = parseInt(w.dataset.parent);
+          if (pid !== 1 && pid !== 0) {
+            w.classList.add("collapsed");
+            collapsedSet.add(pid);
+          }
+        });
+        document.querySelectorAll(".node-card.has-kids").forEach((c) => {
+          if (c.dataset.nid !== "1" && c.dataset.nid !== "0")
+            c.classList.remove("expanded");
+        });
+      }
+
+      // SEARCH
+      function handleSearch() {
+        clearTimeout(handleSearch._t);
+        handleSearch._t = setTimeout(() => applyFilters(), 250);
+      }
+      function focusMatch(idx) {
+        matchNodes.forEach((n) => n.classList.remove("focused"));
+        if (!matchNodes.length) return;
+        matchNodes[idx].classList.add("focused");
+        scrollToCard(matchNodes[idx]);
+      }
+      function scrollToCard(cardEl) {
+        const area = document.getElementById("org-area");
+        const aR = area.getBoundingClientRect(),
+          cR = cardEl.getBoundingClientRect();
+        panX = aR.width / 2 - (cR.left - aR.left + cR.width / 2 - panX);
+        panY = aR.height / 2 - (cR.top - aR.top + cR.height / 2 - panY);
+        applyTransform();
+      }
+      function nextMatch() {
+        if (!matchNodes.length) return;
+        matchIdx = (matchIdx + 1) % matchNodes.length;
+        focusMatch(matchIdx);
+      }
+      function prevMatch() {
+        if (!matchNodes.length) return;
+        matchIdx = (matchIdx - 1 + matchNodes.length) % matchNodes.length;
+        focusMatch(matchIdx);
+      }
+
+      // MODAL
+      var DMETA = [
+        { label: "CEO / Direction Générale", c: "#6d28d9" },
+        { label: "VP / Vice-Président", c: "#1d4ed8" },
+        { label: "Directeur / Plant Manager", c: "#0891b2" },
+        { label: "Manager / Sr. Manager", c: "#059669" },
+        { label: "Ingénieur / Staff", c: "#64748b" },
+      ];
+      function openModal(node, stats) {
+        currentModalNode = node;
+        document.getElementById("m-name").textContent = node.name;
+        document.getElementById("m-job").textContent = node.job || "—";
+        document.getElementById("m-dept").textContent = node.dept || "—";
+        document.getElementById("m-site").textContent = node.site || "—";
+        document.getElementById("m-country").textContent = node.country || "—";
+        document.getElementById("m-email").textContent = node.email || "—";
+        const d = Math.max(0, node.depth),
+          meta = DMETA[Math.min(d, 4)];
+        document.getElementById("m-depth-badge").innerHTML =
+          '<span class="depth-badge" style="background:' +
+          meta.c +
+          "20;color:" +
+          meta.c +
+          ";border:1px solid " +
+          meta.c +
+          '40">Niveau ' +
+          d +
+          " — " +
+          meta.label +
+          "</span>";
+        const bs = stats || countDescendants(node);
+        document.getElementById("m-branch-stats").innerHTML =
+          '<div class="bs-card"><div class="bs-val">' +
+          bs.direct +
+          '</div><div class="bs-lbl">Directs</div></div><div class="bs-card"><div class="bs-val">' +
+          bs.total +
+          '</div><div class="bs-lbl">Total</div></div><div class="bs-card"><div class="bs-val">' +
+          bs.countries.size +
+          '</div><div class="bs-lbl">Pays</div></div><div class="bs-card"><div class="bs-val">' +
+          bs.sites.size +
+          '</div><div class="bs-lbl">Sites</div></div>';
+        var chain = [];
+        function walkUp(n) {
+          if (!n) return;
+          if (n.pid != null) walkUp(findInTree(currentTree, n.pid));
+          chain.push(n);
+        }
+        walkUp(node);
+        document.getElementById("m-chain").innerHTML = chain
+          .map(function (m, i) {
+            return (
+              '<div class="chain-item"><span style="min-width:' +
+              i * 12 +
+              'px;display:inline-block"></span>' +
+              (i > 0
+                ? '<span style="color:var(--text2);margin-right:4px">↳</span>'
+                : "") +
+              '<span style="color:' +
+              (i === chain.length - 1 ? "var(--accent)" : "var(--text3)") +
+              ";font-weight:" +
+              (i === chain.length - 1 ? 600 : 400) +
+              '">' +
+              escapeHtml(m.name) +
+              '</span><span style="color:var(--text2);font-size:10px;margin-left:4px">' +
+              escapeHtml(m.job) +
+              "</span></div>"
+            );
+          })
+          .join("");
+        document.getElementById("overlay").classList.add("open");
+      }
+      function findInTree(node, id) {
+        if (!node) return null;
+        if (node.id === id) return node;
+        for (var i = 0; i < (node.children || []).length; i++) {
+          var f = findInTree(node.children[i], id);
+          if (f) return f;
+        }
+        return null;
+      }
+      function closeModal(e) {
+        if (!e || e.target === document.getElementById("overlay")) {
+          document.getElementById("overlay").classList.remove("open");
+          currentModalNode = null;
+        }
+      }
+
+      // FILTERS
+      var ft;
+      function applyFilters() {
+        clearTimeout(ft);
+        ft = setTimeout(
+          () =>
+            renderFromAPI({
+              country: document.getElementById("f-country").value,
+              site: document.getElementById("f-site").value,
+              dept: document.getElementById("f-dept").value,
+              maxDepth: parseInt(document.getElementById("f-depth").value),
+              search: document.getElementById("search").value,
+            }),
+          300,
+        );
+      }
+      function resetFilters() {
+        ["f-country", "f-site", "f-dept"].forEach(
+          (id) => (document.getElementById(id).value = ""),
+        );
+        document.getElementById("f-depth").value = "5";
+        document.getElementById("depth-lbl").textContent = "5";
+        document.getElementById("search").value = "";
+        document.getElementById("search-count").textContent = "";
+        renderFromAPI();
+      }
+      function fillSel(id, items) {
+        const s = document.getElementById(id);
+        const first = s.options.length ? s.options[0].cloneNode(true) : null;
+        s.innerHTML = "";
+        if (first) s.appendChild(first);
+        items.forEach((v) => {
+          const o = document.createElement("option");
+          o.value = v;
+          o.textContent = v;
+          s.appendChild(o);
+        });
+      }
+
+      // ═══════════════════════════════════════════
+      //  EXPORT MODAL — haute résolution + multi-pages PDF
+      // ═══════════════════════════════════════════
+      function fillDatalist(id, items) {
+        const list = document.getElementById(id);
+        list.innerHTML = "";
+        items.forEach((value) => {
+          const option = document.createElement("option");
+          option.value = value;
+          list.appendChild(option);
+        });
+      }
+
+      async function refreshReferenceData() {
+        const f = await apiFetch("/api/filters");
+        fillSel("f-country", f.countries || []);
+        fillSel("f-site", f.sites || []);
+        fillSel("f-dept", f.departments || []);
+        fillDatalist("country-options", f.countries || []);
+        fillDatalist("site-options", f.sites || []);
+        fillDatalist("dept-options", f.departments || []);
+      }
+
+      async function refreshStats() {
+        const s = await apiFetch("/api/stats");
+        document.getElementById("s1").textContent = s.total_people || "—";
+        document.getElementById("s2").textContent = s.total_sites || "—";
+        document.getElementById("s3").textContent = s.total_countries || "—";
+        document.getElementById("s4").textContent = s.total_departments || "—";
+      }
+
+      function portalMessage(message, type) {
+        const box = document.getElementById("portal-message");
+        box.textContent = message || "";
+        box.className = "portal-msg" + (message ? " show " + (type || "ok") : "");
+      }
+
+      function setPortalLoading(isLoading) {
+        const save = document.getElementById("portal-save-btn");
+        if (save) {
+          save.disabled = isLoading;
+          save.textContent = isLoading ? "Saving..." : "Save employee";
+        }
+      }
+
+      function setPortalState(message) {
+        const state = document.getElementById("portal-list-state");
+        state.textContent = message || "";
+        state.style.display = message ? "block" : "none";
+      }
+
+      async function openEmployeePortal(employeeId, mode) {
+        document.getElementById("portal-overlay").classList.add("open");
+        portalMessage("");
+        if (mode === "edit") portalMode = "edit";
+        await Promise.all([loadPortalManagers(employeeId), loadPortalEmployees()]);
+        if (employeeId) {
+          await selectPortalEmployee(employeeId);
+        } else if (mode === "edit" && portalEmployees.length) {
+          await selectPortalEmployee(portalEmployees[0].id);
+        } else {
+          startAddEmployee();
+        }
+      }
+
+      function closeEmployeePortal(e) {
+        if (!e || e.target === document.getElementById("portal-overlay")) {
+          document.getElementById("portal-overlay").classList.remove("open");
+        }
+      }
+
+      function openEmployeePortalFromModal() {
+        if (!currentModalNode) return;
+        const employeeId = currentModalNode.id;
+        closeModal();
+        openEmployeePortal(employeeId, "edit");
+      }
+
+      function handlePortalSearch() {
+        clearTimeout(portalSearchTimer);
+        portalSearchTimer = setTimeout(loadPortalEmployees, 250);
+      }
+
+      async function loadPortalEmployees() {
+        const list = document.getElementById("portal-employee-list");
+        const search = document.getElementById("portal-search").value.trim();
+        setPortalState("Loading employees...");
+        list.innerHTML = "";
+        try {
+          const qs = new URLSearchParams({ limit: "500" });
+          if (search) qs.set("search", search);
+          const data = await apiFetch("/api/employees?" + qs.toString());
+          portalEmployees = data.employees || [];
+          renderPortalEmployees();
+        } catch (e) {
+          portalEmployees = [];
+          setPortalState("Unable to load employees: " + e.message);
+        }
+      }
+
+      async function loadPortalManagers(excludeId) {
+        const qs = new URLSearchParams({ limit: "1000" });
+        if (excludeId) qs.set("exclude_id", excludeId);
+        const data = await apiFetch("/api/managers?" + qs.toString());
+        portalManagers = data.managers || [];
+        renderManagerOptions();
+      }
+
+      function renderPortalEmployees() {
+        const list = document.getElementById("portal-employee-list");
+        list.innerHTML = "";
+        if (!portalEmployees.length) {
+          setPortalState("No employees found.");
+          return;
+        }
+        setPortalState("");
+        const selectedId = document.getElementById("emp-id").value;
+        portalEmployees.forEach((emp) => {
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "emp-row" + (String(emp.id) === selectedId ? " active" : "");
+          row.onclick = () => selectPortalEmployee(emp.id);
+          row.innerHTML =
+            '<div class="emp-name">' +
+            escapeHtml(emp.display_name) +
+            "</div>" +
+            '<div class="emp-meta">' +
+            escapeHtml(emp.job_title || "No job title") +
+            " · " +
+            escapeHtml(emp.site || "No site") +
+            "</div>";
+          list.appendChild(row);
+        });
+      }
+
+      function renderManagerOptions(selectedId) {
+        const select = document.getElementById("emp-manager");
+        const current = selectedId != null ? String(selectedId) : select.value;
+        select.innerHTML = '<option value="">No manager / root level</option>';
+        portalManagers.forEach((manager) => {
+          const option = document.createElement("option");
+          option.value = manager.id;
+          option.textContent =
+            manager.display_name +
+            " · L" +
+            manager.depth +
+            (manager.job_title ? " · " + manager.job_title : "");
+          select.appendChild(option);
+        });
+        select.value = current || "";
+      }
+
+      async function selectPortalEmployee(employeeId) {
+        portalMode = "edit";
+        portalMessage("");
+        const emp = portalEmployees.find((item) => item.id === employeeId);
+        if (!emp) return;
+        await loadPortalManagers(employeeId);
+        document.getElementById("emp-id").value = emp.id;
+        document.getElementById("emp-display-name").value = emp.display_name || "";
+        document.getElementById("emp-first-name").value = emp.first_name || "";
+        document.getElementById("emp-last-name").value = emp.last_name || "";
+        document.getElementById("emp-email").value = emp.email || "";
+        document.getElementById("emp-job-title").value = emp.job_title || "";
+        document.getElementById("emp-department").value = emp.department || "";
+        document.getElementById("emp-site").value = emp.site || "";
+        document.getElementById("emp-country").value = emp.country || "";
+        document.getElementById("emp-depth").value = emp.depth ?? "";
+        renderManagerOptions(emp.manager_id);
+        renderPortalEmployees();
+      }
+
+      function startAddEmployee() {
+        portalMode = "add";
+        portalMessage("");
+        resetEmployeeForm();
+      }
+
+      function resetEmployeeForm() {
+        document.getElementById("employee-form").reset();
+        document.getElementById("emp-id").value = "";
+        document.getElementById("emp-depth").value = "";
+        renderManagerOptions("");
+        renderPortalEmployees();
+      }
+
+      function readEmployeeForm() {
+        const managerRaw = document.getElementById("emp-manager").value;
+        const depthRaw = document.getElementById("emp-depth").value;
+        const idRaw = document.getElementById("emp-id").value;
+        const payload = {
+          display_name: document.getElementById("emp-display-name").value.trim(),
+          first_name: document.getElementById("emp-first-name").value.trim() || null,
+          last_name: document.getElementById("emp-last-name").value.trim() || null,
+          email: document.getElementById("emp-email").value.trim(),
+          job_title: document.getElementById("emp-job-title").value.trim() || null,
+          department: document.getElementById("emp-department").value.trim() || null,
+          site: document.getElementById("emp-site").value.trim() || null,
+          country: document.getElementById("emp-country").value.trim() || null,
+          manager_id: managerRaw ? parseInt(managerRaw, 10) : null,
+          depth: depthRaw === "" ? null : parseInt(depthRaw, 10),
+          account_type: "person",
+        };
+        if (!payload.display_name) throw new Error("Display name is required.");
+        if (!payload.email) throw new Error("Email is required.");
+        if (idRaw && payload.manager_id === parseInt(idRaw, 10)) {
+          throw new Error("An employee cannot be their own manager.");
+        }
+        return payload;
+      }
+
+      async function submitEmployeeForm(event) {
+        event.preventDefault();
+        portalMessage("");
+        setPortalLoading(true);
+        try {
+          const id = document.getElementById("emp-id").value;
+          const payload = readEmployeeForm();
+          const path = id ? "/api/employees/" + id : "/api/employees";
+          const method = id ? "PATCH" : "POST";
+          const result = await apiRequest(path, {
+            method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          portalMessage(result.message || "Employee saved.", "ok");
+          toast(result.message || "Employee saved.");
+          await refreshReferenceData();
+          await refreshStats();
+          await loadPortalEmployees();
+          if (result.employee) {
+            await loadPortalManagers(result.employee.id);
+            const found = portalEmployees.find((item) => item.id === result.employee.id);
+            if (found) await selectPortalEmployee(found.id);
+          }
+          await renderFromAPI(currentFilters);
+        } catch (e) {
+          portalMessage(e.message, "err");
+          toast(e.message, "err");
+        } finally {
+          setPortalLoading(false);
+        }
+      }
+
+      function openExportModal() {
+        document.getElementById("exp-overlay").classList.add("open");
+      }
+      function closeExportModal(e) {
+        if (!e || e.target === document.getElementById("exp-overlay"))
+          document.getElementById("exp-overlay").classList.remove("open");
+      }
+
+      function toast(msg, type) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.style.background = type === "err" ? "var(--danger)" : "var(--accent2)";
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 4000);
+      }
+
+      function setProgress(pct) {
+        const bar = document.getElementById("exp-progress");
+        const fill = document.getElementById("exp-fill");
+        if (pct == null) {
+          bar.style.display = "none";
+          return;
+        }
+        bar.style.display = "block";
+        fill.style.width = pct + "%";
+      }
+
+      async function doExport() {
+        const fmt =
+          document.querySelector('input[name="expfmt"]:checked')?.value ||
+          "png";
+        const qual = document.getElementById("exp-quality").value;
+        const scaleMap = { normal: 2, high: 3, ultra: 4 };
+        const sc = scaleMap[qual] || 2;
+
+        expandAll();
+        await new Promise((r) => setTimeout(r, 500));
+
+        const bg = isDarkTheme() ? "#0d1117" : "#f0f4f8";
+        const canvas = document.getElementById("org-canvas");
+
+        closeExportModal();
+        toast("⏳ Préparation de l'export…");
+        setProgress(10);
+
+        try {
+          if (fmt === "png") {
+            setProgress(30);
+            const c = await html2canvas(canvas, {
+              backgroundColor: bg,
+              scale: sc,
+              useCORS: true,
+              logging: false,
+              width: canvas.scrollWidth,
+              height: canvas.scrollHeight,
+            });
+            setProgress(80);
+            const a = document.createElement("a");
+            a.download = "avocarbon-orgchart.png";
+            a.href = c.toDataURL("image/png");
+            a.click();
+            setProgress(100);
+            toast(
+              "✅ PNG téléchargé (" +
+                Math.round(c.width / 1000) +
+                "K × " +
+                Math.round(c.height / 1000) +
+                "K px) !",
+            );
+          } else if (fmt === "pdf") {
+            const { jsPDF } = window.jspdf;
+            const pageW =
+              parseInt(document.getElementById("exp-pagesize").value) || 420;
+            // Render at high res
+            setProgress(20);
+            const c = await html2canvas(canvas, {
+              backgroundColor: bg,
+              scale: sc,
+              useCORS: true,
+              logging: false,
+              width: canvas.scrollWidth,
+              height: canvas.scrollHeight,
+            });
+            setProgress(50);
+            const imgW = c.width,
+              imgH = c.height;
+            // page size in mm
+            const pW = pageW,
+              pH = Math.round(pageW * (imgH / imgW));
+            // split into pages if too tall
+            const maxPageH = 560; // mm max per page
+            const pages = Math.ceil(pH / maxPageH);
+            const pdf = new jsPDF({
+              orientation: pW > pH ? "landscape" : "portrait",
+              unit: "mm",
+              format: [pW, Math.min(pH, maxPageH)],
+            });
+            const sliceH = Math.ceil(imgH / pages);
+            for (let p = 0; p < pages; p++) {
+              if (p > 0)
+                pdf.addPage(
+                  [pW, Math.min(pH, maxPageH)],
+                  pW > pH ? "landscape" : "portrait",
+                );
+              // Create slice canvas
+              const sliceCanvas = document.createElement("canvas");
+              sliceCanvas.width = imgW;
+              sliceCanvas.height = Math.min(sliceH, imgH - p * sliceH);
+              const ctx = sliceCanvas.getContext("2d");
+              ctx.drawImage(c, 0, -p * sliceH);
+              const sliceImg = sliceCanvas.toDataURL("image/png");
+              const sliceHeightMM = Math.min(maxPageH, pH - p * maxPageH);
+              pdf.addImage(sliceImg, "PNG", 0, 0, pW, sliceHeightMM);
+              // Header on first page
+              if (p === 0) {
+                pdf.setFontSize(11);
+                pdf.setTextColor(bg === "#f0f4f8" ? "#0f1923" : "#e6edf3");
+                pdf.text("AVOCarbon — Organigramme Hiérarchique", 8, 8);
+                pdf.setFontSize(8);
+                pdf.setTextColor("#64748b");
+                pdf.text(
+                  "Généré le " +
+                    new Date().toLocaleDateString("fr-FR") +
+                    " · Page " +
+                    (p + 1) +
+                    "/" +
+                    pages,
+                  pW - 60,
+                  8,
+                );
+              } else {
+                pdf.setFontSize(8);
+                pdf.setTextColor("#64748b");
+                pdf.text(
+                  "AVOCarbon OrgChart · Page " + (p + 1) + "/" + pages,
+                  pW - 60,
+                  6,
+                );
+              }
+              setProgress(50 + Math.round((40 * (p + 1)) / pages));
+            }
+            pdf.save("avocarbon-orgchart.pdf");
+            setProgress(100);
+            toast(
+              "✅ PDF téléchargé (" +
+                pages +
+                " page" +
+                (pages > 1 ? "s" : "") +
+                ", " +
+                Math.round((c.width / 100) * sc) +
+                "dpi) !",
+            );
+          } else if (fmt === "json") {
+            setProgress(80);
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(
+              new Blob([JSON.stringify(currentTree, null, 2)], {
+                type: "application/json",
+              }),
+            );
+            a.download = "avocarbon-orgchart.json";
+            a.click();
+            setProgress(100);
+            toast("✅ JSON exporté !");
+          }
+        } catch (e) {
+          toast("❌ Erreur export : " + e.message, "err");
+          console.error(e);
+        }
+        setTimeout(() => setProgress(null), 1500);
+      }
+
+      function printMode() {
+        expandAll();
+        setTimeout(() => window.print(), 300);
+      }
+
+      // INIT
+      document.addEventListener("DOMContentLoaded", async function () {
+        setupPan();
+        try {
+          await refreshReferenceData();
+        } catch (e) {
+          console.warn("Filters unavailable");
+        }
+        try {
+          await refreshStats();
+        } catch (e) {
+          console.warn("Stats unavailable");
+        }
+        await renderFromAPI();
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            closeModal();
+            closeEmployeePortal();
+            closeExportModal();
+          }
+          if (e.key === "ArrowRight") nextMatch();
+          if (e.key === "ArrowLeft") prevMatch();
+        });
+      });
+    </script>
+  </body>
+</html>
